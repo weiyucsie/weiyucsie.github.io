@@ -32,16 +32,43 @@
       font-weight: 600;
     }
 
-    .input-group {
+    .expression {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
       margin-bottom: 1rem;
     }
 
-    input[type="number"] {
-      width: 100%;
+    .expression input[type="number"] {
+      width: 6rem;
       padding: 0.5rem;
       border: 1px solid #d1d5db;
       border-radius: 4px;
       font-size: 1rem;
+      text-align: right;
+    }
+
+    .operator {
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .bracket {
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     button {
@@ -83,25 +110,30 @@
 </head>
 <body>
   <h1>時間加總工具</h1>
-  <p>輸入每次要增加的時數、分數與秒數，再設定乘上幾次 (n)，即可計算目前時間加總後的結果。</p>
+  <p>請輸入要重複加入的時、分、秒，再乘上 <code>n</code> 次數。</p>
 
   <!-- 使用 novalidate 停用瀏覽器預設的欄位檢查，改由自訂程式處理驗證 -->
   <form id="time-form" novalidate>
-    <div class="input-group">
-      <label for="hours">小時 (每次)</label>
+    <div class="expression">
+      <span class="bracket">[</span>
+      <label class="visually-hidden" for="hours">小時 (每次)</label>
       <input type="number" id="hours" name="hours" min="0" step="1" value="0" />
-    </div>
-    <div class="input-group">
-      <label for="minutes">分鐘 (每次)</label>
+      <span class="bracket">]</span>
+      <span class="operator">:</span>
+      <span class="bracket">[</span>
+      <label class="visually-hidden" for="minutes">分鐘 (每次)</label>
       <input type="number" id="minutes" name="minutes" min="0" max="59" step="1" value="0" />
-    </div>
-    <div class="input-group">
-      <label for="seconds">秒鐘 (每次)</label>
+      <span class="bracket">]</span>
+      <span class="operator">:</span>
+      <span class="bracket">[</span>
+      <label class="visually-hidden" for="seconds">秒鐘 (每次)</label>
       <input type="number" id="seconds" name="seconds" min="0" max="59" step="1" value="0" />
-    </div>
-    <div class="input-group">
-      <label for="multiplier">n（重複次數）</label>
+      <span class="bracket">]</span>
+      <span class="operator">*</span>
+      <span class="bracket">[</span>
+      <label class="visually-hidden" for="multiplier">n（重複次數）</label>
       <input type="number" id="multiplier" name="multiplier" min="1" step="1" value="1" required />
+      <span class="bracket">]</span>
     </div>
     <button type="submit">計算最終時間</button>
     <p class="error" id="error-message"></p>
