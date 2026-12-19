@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#116957" />
+    <title>Markdown Reader</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./book-192.png" />
+    <link rel="stylesheet" href="./reader.css" />
+    <script defer src="./vendor/marked.umd.js"></script>
+    <script defer src="./vendor/purify.min.js"></script>
+    <script defer src="./reader.js"></script>
+  </head>
+  <body>
+    <header>
+      <img width="34" height="34" src="./book-192.png" alt="" />
+      <strong>Markdown Reader</strong>
+      <span id="name"></span>
+      <select id="theme" aria-label="色彩模式">
+        <option value="system">跟隨系統</option>
+        <option value="light">淺色</option>
+        <option value="dark">深色</option>
+      </select>
+      <button id="another" hidden>開啟檔案</button>
+    </header>
+    <main>
+      <input
+        type="file"
+        id="picker"
+        hidden
+        accept=".md,.markdown,.mdown,text/markdown"
+      />
+      <p id="error" role="alert"></p>
+      <section id="welcome">
+        <svg viewBox="0 0 160 120" width="150" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+            <path
+              fill="#f8bf64"
+              d="M22 18h78v89H22z"
+              transform="rotate(-13 61 62)"
+            />
+            <path fill="#fffaf0" d="M54 6h61l24 25v76H54z" />
+            <path fill="#a2dbbf" d="M115 6v25h24" />
+            <path
+              stroke="#116957"
+              stroke-width="6"
+              fill="none"
+              d="M72 65V42l12 15 12-15v23m18-24v21m-9-9 9 9 9-9M71 83h50"
+            />
+          </g>
+        </svg>
+        <h1>閱讀 Markdown</h1>
+        <p>將檔案拖曳到這裡，或從裝置選取</p>
+        <button id="open">選擇 Markdown 檔案</button>
+        <small>檔案只在此裝置上讀取，不會上傳</small>
+      </section>
+      <article hidden tabindex="-1"></article>
+    </main>
+    <footer role="status">正在準備離線閱讀…</footer>
+  </body>
+</html>
